@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinReg | From regulatory complexity to clear product requirements</title>
+<meta name="claude:search" content="FinReg is a fintech compliance guide for product managers in Nigeria, with a branded splash screen and the tagline from regulatory complexity to clear product requirements. Choose the type of fintech product you are building and see what it must include. Cross-border payments and digital lending are currently available. Pick your sending countries and payment options and see what the product must include at each step: licensing, KYC, sanctions and AML screening, GDPR privacy, PSD2 payments rules, e-money, Nigerian payout rules and product requirements. Digital lending is available in the MVP.">
+<style>
+:root{--bg:#F6F8FA;--card:#FFFFFF;--tx:#142B4A;--mu:#64748B;--bd:#DDE4EC;--ac:#168C88;--acb:#E4F3F2;--act:#0F6F6C;--nav:#142B4A;--wa:#b45309;--wab:#fdf0dc;--rd:#b42318;--rdb:#fde8e6;--bl:#1d4ed8;--blb:#e5ecfd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1B30;--card:#142B4A;--tx:#F6F8FA;--mu:#9AA9BD;--bd:#26425F;--ac:#1FA8A3;--acb:#0F3A44;--act:#4FD1CB;--nav:#0F2239;--wa:#f5b05a;--wab:#38280f;--rd:#ff8a80;--rdb:#3a1b19;--bl:#8fb0ff;--blb:#1b2850}}
+:root[data-theme="dark"]{--bg:#0B1B30;--card:#142B4A;--tx:#F6F8FA;--mu:#9AA9BD;--bd:#26425F;--ac:#1FA8A3;--acb:#0F3A44;--act:#4FD1CB;--nav:#0F2239;--wa:#f5b05a;--wab:#38280f;--rd:#ff8a80;--rdb:#3a1b19;--bl:#8fb0ff;--blb:#1b2850}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:26px 0 8px}
+p{margin:6px 0}.mu{color:var(--mu);font-size:14px}.sm{font-size:14px}.do{font-weight:650}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acb);border-color:var(--ac);color:var(--act);font-weight:600}.chip:disabled{opacity:.5;cursor:default}
+.q{font-weight:650;margin-top:10px}
+.go{width:100%;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+@media (prefers-color-scheme:dark){.go{color:#07140f}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.head{background:var(--acb);border-color:transparent}.head p{font-size:17px;font-weight:600;color:var(--act);margin:0}
+.dn{border-left:4px solid var(--wa)}
+.flow{position:relative;margin-left:12px;padding-left:22px;border-left:3px solid var(--bd)}
+.st{position:relative;margin:0 0 14px}
+.st::before{content:"";position:absolute;left:-30px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--ac);border:3px solid var(--bg)}
+.sn{font-weight:700;margin-bottom:6px}
+.gate{background:var(--card);border:1px solid var(--ac);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.gt{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.gl{font-size:11px;font-weight:800;color:var(--act);letter-spacing:.06em}
+.must{padding:9px 0;border-top:1px solid var(--bd)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin:4px 6px 0 0}
+.k0{background:var(--rdb);color:var(--rd)}.k1{background:var(--wab);color:var(--wa)}.k2{background:var(--blb);color:var(--bl)}.ar{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+details summary{cursor:pointer;color:var(--act);font-size:14px;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+textarea{width:100%;min-height:140px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;font:inherit;margin-top:8px}
+.foot{font-size:12.5px;color:var(--mu);margin-top:24px}
+.signup-wrap{max-width:460px;margin:5vh auto 0;padding:8px 0 28px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-weight:750;font-size:22px;letter-spacing:-.03em}.brand-tag{color:var(--mu);font-size:14px;margin:0 0 26px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--ac);color:#fff;display:grid;place-items:center}.brand-mark svg{width:22px;height:22px}
+.signup-title{font-size:29px;line-height:1.2;letter-spacing:-.04em;margin:0 0 8px}
+.signup-sub{color:var(--mu);font-size:14px;margin:0 0 24px}
+.signup-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(20,43,74,.08)}
+.field{margin:0 0 15px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:14px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acb)}
+.field input::placeholder{color:var(--mu);opacity:.8}
+.signup-error{color:var(--rd);font-size:13px;margin:0 0 10px;min-height:18px}
+.signup-note{font-size:12px;color:var(--mu);text-align:center;margin:14px 0 0}
+.signup-foot{font-size:12px;color:var(--mu);text-align:center;margin-top:18px}
+@media(max-width:520px){.signup-wrap{margin:1vh auto 0}.signup-card{padding:20px}.signup-title{font-size:26px}}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top[hidden]{display:none}
+.top-in{max-width:640px;margin:0 auto;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.top .brand-mark{width:30px;height:30px;border-radius:9px}.top .brand-mark svg{width:18px;height:18px}
+.top .wm{font-weight:750;font-size:18px;letter-spacing:-.03em}.top .wm i{font-style:normal;color:#3DBDB7}
+.top .tl{color:#B7C4D6;font-size:12.5px;border-left:1px solid rgba(255,255,255,.2);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .org{margin-left:auto;font-size:12.5px;color:#fff;background:rgba(255,255,255,.1);border-radius:99px;padding:4px 10px;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:30}
+@media(max-width:560px){.top .tl{display:none}}
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#fff;cursor:pointer;background:radial-gradient(ellipse at 50% 28%,rgba(22,140,136,.28),transparent 60%),linear-gradient(165deg,#142B4A 0%,#0C1D33 100%);transition:opacity .55s ease,visibility .55s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sm-mark{width:76px;height:76px;border-radius:22px;background:#168C88;display:grid;place-items:center;box-shadow:0 14px 40px rgba(22,140,136,.35);animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+#splash .sm-mark svg{width:42px;height:42px}
+#splash .sm-wm{font-size:42px;font-weight:750;letter-spacing:-.04em;margin:22px 0 8px;animation:rise .7s .25s ease both}
+#splash .sm-wm i{font-style:normal;color:#3DBDB7}
+#splash .sm-tag{max-width:320px;font-size:17px;line-height:1.45;color:#C9D4E2;margin:0;animation:rise .7s .45s ease both}
+#splash .sm-bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:34px;overflow:hidden;animation:rise .7s .6s ease both}
+#splash .sm-bar b{display:block;height:100%;width:100%;background:#168C88;transform-origin:left;animation:load 2.1s .6s cubic-bezier(.4,0,.2,1) both}
+#splash .sm-foot{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8FA3BC}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash{transition:none}}
+</style></head><body>
+<div id="splash" role="status" aria-label="FinReg is loading"><div class="sm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6z"/><path d="M8.6 12.1l2.4 2.4 4.4-4.9"/></svg></div><div class="sm-wm">Fin<i>Reg</i></div><p class="sm-tag">From regulatory complexity to clear product requirements.</p><div class="sm-bar"><b></b></div><div class="sm-foot">Fintech compliance for Nigeria</div></div>
+<header class="top" id="top" hidden><div class="top-in"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6z"/><path d="M8.6 12.1l2.4 2.4 4.4-4.9"/></svg></span><span class="wm">Fin<i>Reg</i></span><span class="tl">From regulatory complexity to clear product requirements</span><span class="org" id="orgname"></span></div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KN=["Requirement identified","Conditional requirement","Design consideration"];
+const I=(d,w,k,a,b,c,x)=>({d,w,k,a,b,c,x});
+const G={
+par:{t:"Nigerian payout set-up gate",s:"Lock in who does what on the Nigerian side",it:[
+I("Confirm the aggregator's CBN licence and authorisation, and get it in writing.","Without it you can't prove your payouts are lawful.",1,"Payments","CBN licensing rules",null,"agg"),
+I("Find out which banks and payout partners sit behind the aggregator, and who is responsible if one fails.","Hidden hops hide risk and delay refunds.",1,"Payments","Contract and due diligence",null,"agg"),
+I("Agree in the contract who screens recipients, who reports suspicious transactions in Nigeria and who keeps payout records.","Using an aggregator does not hand off your responsibility.",1,"AML/CFT","Nigerian AML rules; contract",null,"agg"),
+I("Agree how customer and recipient data is shared and protected between you, the aggregator and the banks.","Each hop is another data transfer.",1,"Data privacy","Nigeria Data Protection Act 2023; contract",null,"agg"),
+I("Agree settlement timing, who holds the money in transit and what happens when the aggregator or a bank fails.","Failures with no agreed process delay refunds.",1,"Payments","Contract",null,"agg"),
+I("Plan a backup payout route in case the aggregator goes down.","One route is a single point of failure.",2,"Payments","Good practice",null,"agg"),
+I("Meet CBN IMTO licensing and reporting requirements directly, and confirm the current rules with Legal.","The Nigerian obligations sit with you.",1,"Payments","CBN international money transfer guidelines",null,"imto"),
+I("Sign payout agreements with each Nigerian bank or partner, covering screening, reporting, settlement and failure handling.","Each bank sets its own conditions.",1,"Payments","Contract",null,"imto"),
+I("Set up your own Nigerian reporting and records, including suspicious transaction reports to the NFIU.","You are the reporting entity.",1,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022",null,"imto"),
+I("Set up settlement and foreign exchange arrangements with your banks and confirm them with Legal against current CBN rules.","FX terms decide your rates and margins.",1,"Payments","CBN foreign exchange rules",null,"imto"),
+I("Start licence applications now. They take months and set your launch date.","Late applications are the most common launch delay.",1,"Payments","Licensing rules in each sending country",null,"own"),
+I("Confirm in writing that your partner's licence covers each sending country and your exact product.","A partner's licence may not cover everything you plan to do.",1,"Payments","Contract and licensing rules",null,"lp")]},
+lic:{t:"Licensing gate",s:"Be licensed or partnered before the first transfer",it:[
+I("Confirm whether the activity requires FCA authorisation or can lawfully be provided through an appropriately authorised partner.","The authorisation route depends on the payment service and operating model.",0,"Payments","UK Payment Services Regulations 2017",["UK"]),
+I("Register with FinCEN as a money services business and hold state money transmitter licences, or use a licensed partner.","US states license money transmitters separately, so this takes months.",0,"Payments","Bank Secrecy Act; state money transmitter laws",["US"]),
+I("Register with FINTRAC as a money services business, and check whether Bank of Canada registration applies.","Canada requires registration before you offer the service.",1,"Payments","PCMLTFA; Retail Payment Activities Act",["CA"]),
+I("Hold authorisation as a payment institution in an EU member state, or passport from one.","EU rules treat each licence as the basis for operating across the bloc.",0,"Payments","PSD2 and national law",["EU"]),
+I("Confirm whether your entity and activity require a CBN IMTO licence or another authorised arrangement, and document the applicable payout model.","The permitted route depends on the activity, entity and current CBN requirements.",1,"Payments","CBN international money transfer guidelines. Legal confirms current rules.",null,"imto"),
+I("Use an aggregator that is itself licensed, and confirm in writing which banks or payout partners carry your payouts.","Your payout is only as legal as the weakest link behind it.",1,"Payments","CBN licensing rules. Legal confirms current rules.",null,"agg"),
+I("If customers can hold a balance, assess whether the arrangement falls within e-money, payment-services or safeguarding requirements, and confirm the appropriate authorisation route.","Stored value can change the regulatory perimeter; do not assume every balance model is e-money.",0,"Payments","UK Electronic Money Regulations 2011; EU E-Money Directive",null,"hold")]},
+kyc:{t:"Know-your-sender gate",s:"Verify who is sending before the first transfer",it:[
+I("Verify every sender before their first transfer: legal name, date of birth, address, and government ID with a selfie or liveness check.","Customer due diligence is the base of every AML rule.",0,"KYC","UK Money Laundering Regulations 2017; US Bank Secrecy Act; Canada PCMLTFA"),
+I("Collect the identifiers the US customer identification program requires, such as an ID number.","US senders need specific data points on file.",0,"KYC","FinCEN customer identification rules",["US"]),
+I("Set transfer limits by verification level, and ask for source of funds before raising them.","Limits stop one weak check from exposing the whole product.",1,"AML/CFT","Risk-based approach under AML law"),
+I("Screen senders for politically exposed person (PEP) status and apply enhanced checks when a match is identified.","PEP screening should be part of sender onboarding and risk assessment.",1,"AML/CFT","UK MLRs 2017; FATF standards"),
+I("Collect the recipient's name, account or wallet details, relationship to the sender and purpose of the transfer.","Your Nigerian partner and AML rules expect to know both sides.",1,"AML/CFT","Nigerian AML rules; partner requirements"),
+I("Keep ID and verification records for the required period after the relationship ends, commonly five years.","Regulators ask for these on inspection.",0,"AML/CFT","AML record-keeping rules")]},
+prv:{t:"Privacy and consent gate",s:"Decide what you collect, why, and where it travels",it:[
+I("Before collecting personal data, explain what is collected, why it is used, who receives it and the applicable lawful basis. Select and document an appropriate lawful basis for each processing purpose under the data protection law that applies to the product; consent is one option, alongside other lawful bases where their conditions are met.","Contract and legal obligation cover most of a transfer; consent suits marketing.",0,"Data privacy","UK GDPR and Data Protection Act 2018",["UK"]),
+I("Show a privacy notice before collecting data and state the lawful basis for each use.","Same rule applies to EU residents.",0,"Data privacy","GDPR",["EU"]),
+I("Capture the purpose and applicable lawful basis for each personal-data use, show the required notice and limit collection to what the product needs.","The product should make each data use and its legal basis explicit.",0,"Data privacy","PIPEDA",["CA"]),
+I("Give a clear privacy notice and honour state privacy rights where they apply.","US financial privacy and state laws both apply.",0,"Data privacy","Gramm-Leach-Bliley Act; state privacy laws",["US"]),
+I("Collect only data needed for the transfer and legal checks. Don't take contacts, location or extras just in case.","Extra data is extra liability and often triggers rework.",2,"Data privacy","Data minimisation principle"),
+I("Design cross-border data flows to support the transfer safeguards required for the sending country and Nigeria.","The product architecture should account for where personal data is stored and accessed.",1,"Data privacy","UK GDPR/GDPR transfer rules; Nigeria Data Protection Act 2023"),
+I("Provide recipients with a privacy notice explaining how their personal data is used in the transfer.","Recipient data is processed even when the recipient did not create an account.",1,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Provide a way for customers to request access to or correction of their personal data, and route those requests through the product.","Customer rights need a usable journey, not just a policy statement.",0,"Data privacy","UK GDPR; Nigeria Data Protection Act; PIPEDA"),
+I("Set a retention period per data type and delete at the end, except where AML law requires you to keep it.","Privacy deletion and AML retention pull in opposite directions.",1,"Data privacy","Privacy and AML record-keeping rules")]},
+scr:{t:"Screening gate",s:"Check sender, recipient and banks before money moves",it:[
+I("Screen senders, recipients and relevant financial institutions against the sanctions lists applicable to each sending corridor before funds are released.","A payment flow needs screening coverage for the people and institutions involved, not just the sender.",0,"Sanctions","Applicable UN and national sanctions designations."),
+I("When screening returns a possible match, place the payment on hold and route it to an authorised human reviewer; allow release or blocking only after the review outcome.","The payment flow needs a clear hold, review and decision path for potential matches.",0,"Sanctions","Sanctions compliance practice"),
+I("Support re-screening when applicable sanctions lists are updated and before a held or pending payment is released.","A customer or counterparty can become designated after initial onboarding.",1,"Sanctions","Sanctions compliance practice"),
+I("Apply jurisdiction-specific restrictions to comprehensively sanctioned destinations; use enhanced checks for FATF high-risk or increased-monitoring jurisdictions rather than automatically blocking every transfer.","The product must distinguish legal prohibitions from higher-risk corridors that require additional checks.",0,"Sanctions","Sanctions law; FATF guidance"),
+I("Apply enhanced due diligence and additional payment controls where a customer or corridor is classified as higher risk.","The product should apply stronger checks to higher-risk cases without treating every higher-risk country as prohibited.",1,"AML/CFT","Risk-based AML rules"),
+I("Check Nigeria's current FATF status and any country-risk rules your partners apply, since the status has changed over time.","Partners may tighten checks if country risk changes.",1,"AML/CFT","FATF lists"),
+I("Screen recipients against Nigerian requirements too, as your Nigerian partner must.","Partners will reject payouts that fail their screening.",1,"Sanctions","Nigerian sanctions and AML rules",null),
+I("Before building the payment flow, write down which sanctions lists you screen and the steps on a possible match.","Engineers can't build screening without it.",0,"Sanctions","Sanctions compliance practice",null,"scrno"),
+I("Monitor transfers for unusual product activity, such as repeated attempts, rapid changes in volume or multiple senders paying one recipient.","Build transaction-monitoring signals into the product so unusual activity can be identified.",1,"AML/CFT","AML risk-based monitoring requirements")]},
+dis:{t:"Quote and disclosure gate",s:"Show the full cost before the customer confirms",it:[
+I("Show the exact fee, exchange rate, amount the recipient gets and delivery time before the sender confirms. Don't hide the FX margin.","Hidden costs are the top consumer-protection complaint.",0,"Consumer protection","PSRs 2017 (UK); PSD2 (EU)",["UK","EU"]),
+I("Show the required pre-payment disclosures, receipt details, cancellation rights and error-resolution route for US remittance transfers.","The sender should see the required information before authorising the transfer.",0,"Consumer protection","CFPB Remittance Transfer Rule (Regulation E)",["US"]),
+I("Disclose fees and the exchange rate clearly before confirmation.","Canadian regulators expect clear cost disclosure.",1,"Consumer protection","Canadian consumer protection rules",["CA"])]},
+pay:{t:"Payment gate",s:"Collect the money safely and protect it in transit",it:[
+I("Use strong customer authentication for card and bank payments.","Missing it is a common cause of failed payments and fraud losses.",0,"Payments","PSD2; PSRs 2017",["UK","EU"]),
+I("Keep customer money separate from your own funds until the transfer completes.","If you fail, customer money must be protected.",0,"Payments","Safeguarding rules in PSRs 2017 and PSD2",["UK","EU"]),
+I("Reimburse unauthorised payments promptly and have a clear liability process.","The rules put the burden on you.",0,"Payments","PSRs 2017; PSD2",["UK","EU"]),
+I("Use a PCI-compliant processor for cards, and plan for chargebacks and fraud.","Card schemes require it.",1,"Payments","PCI DSS",null,"card"),
+I("If you collect payments through open banking, use an authorised provider.","Initiating bank payments is itself regulated.",1,"Payments","PSD2; PSRs 2017",null,"bank"),
+I("Include sender and recipient details in the payment instruction (the travel rule).","Banks reject transfers without them.",0,"AML/CFT","Funds transfer rules; US Travel Rule"),
+I("Refund automatically if a transfer fails, and tell customers what happens if it is delayed or reversed.","Failed transfers are your most common support case.",2,"Consumer protection","Consumer protection practice")]},
+out:{t:"Payout gate",s:"Pay the recipient in Nigeria",it:[
+I("Confirm the authorised Nigerian payout route for your activity and define recipient/account validation controls appropriate to the arrangement.","Third-party payouts are a laundering red flag.",1,"Payments","CBN guidelines; partner agreement"),
+I("Check that the account name matches the recipient name before sending.","Prevents misdirected payments.",2,"Payments","Good practice"),
+I("Treat cash pickup as higher risk: require ID at pickup, use lower limits and add extra monitoring.","Cash is hard to trace.",1,"AML/CFT","Risk-based AML rules",null,"cash"),
+I("Use a CBN-licensed wallet provider and enforce applicable Nigerian KYC tier limits in the payout flow.","The product should validate wallet eligibility and limits before submitting a payout.",1,"Payments","CBN rules",null,"mw"),
+I("Confirm with your partner and Legal how Nigerian foreign exchange rules affect inflows, rates and limits.","FX rules decide what you can pay out and at what rate.",1,"Payments","CBN foreign exchange rules"),
+I("Keep payout records as Nigerian law requires.","Partners and regulators request them.",1,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022")]},
+mon:{t:"Monitoring and reporting gate",s:"Watch transfers and report what regulators require",it:[
+I("Monitor for unusual patterns: splitting payments to stay under limits, sudden spikes, many senders to one recipient, or amounts that don't match the customer.","Monitoring is the control regulators check hardest.",0,"AML/CFT","AML law in all sending countries"),
+I("File suspicious activity reports with the National Crime Agency.","Reporting is a legal duty.",0,"AML/CFT","Proceeds of Crime Act 2002",["UK"]),
+I("File suspicious activity reports with FinCEN as money services business rules require.","Reporting is a legal duty.",0,"AML/CFT","Bank Secrecy Act",["US"]),
+I("File suspicious transaction reports with FINTRAC, and report the large international transfers it requires.","Reporting is a legal duty.",0,"AML/CFT","PCMLTFA",["CA"]),
+I("Be ready to report suspicious transactions to the Nigerian Financial Intelligence Unit through your partner.","Nigeria expects reports on the payout side.",1,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022"),
+I("Appoint an AML compliance officer. Keep a written risk assessment and policies, train staff and test the programme.","Regulators ask for this first.",0,"AML/CFT","AML law in all sending countries"),
+I("Offer a complaints process with clear timelines, and tell customers where to escalate.","Complaint handling is a licence condition.",1,"Consumer protection","FCA; CFPB; FCAC rules"),
+I("Make sure the aggregator sends you the data you need to monitor transfers and meet your own reporting duties.","You can't monitor what you can't see.",1,"AML/CFT","AML law; contract",null,"agg"),
+I("Keep transaction records for the period required by the rules that apply to your entity and activity; confirm the start date and retention period with Legal.","Needed for investigations.",0,"AML/CFT","AML record-keeping rules")]}};
+const ST=[["Before you launch",["lic","par"]],["Customer signs up",["kyc","prv"]],["Customer adds a recipient",["scr"]],["Customer gets a quote",["dis"]],["Customer pays",["pay"]],["Money arrives in Nigeria",["out"]],["After the transfer",["mon"]]];
+const S={org:"",nm:"",fullName:"",email:"",password:"",confirmPassword:"",signupError:"",description:"",discoveryDone:false,discoveryHits:[],lshow:false,ld:{},l:{who:["Individuals"],type:["Short-term cash loans"],asm:["Credit bureau check","Own scoring model"],fund:"Own funds",rep:["Card or debit mandate"],share:["Credit bureaus"]},prod:null,assessmentPage:false,dec:{},model:"IMTO",from:["UK","US","CA"],pay:["Card"],out:["Bank account"],hold:"No",show:false,open:{},copied:""};
+const CN={UK:"United Kingdom",US:"United States",CA:"Canada",EU:"EU/EEA",DE:"Germany",FR:"France",NL:"Netherlands",IE:"Ireland",ES:"Spain",IT:"Italy",BE:"Belgium",PT:"Portugal",AT:"Austria",SE:"Sweden",DK:"Denmark",FI:"Finland",PL:"Poland",GH:"Ghana",KE:"Kenya",ZA:"South Africa",AE:"United Arab Emirates",IN:"India",AU:"Australia",SG:"Singapore",SA:"Saudi Arabia",CH:"Switzerland",NO:"Norway",BR:"Brazil",JP:"Japan"};
+const EU_CODES=["DE","FR","NL","IE","ES","IT","BE","PT","AT","SE","DK","FI","PL"];
+const COUNTRY_OPTIONS=Object.entries(CN).filter(([k])=>k!=="EU");
+const RULE_PACKED=new Set(["UK","US","CA","EU"]);
+function ruleKey(country){return EU_CODES.includes(country)?"EU":country}
+function addFrom(country){if(country&&!S.from.includes(country))S.from.push(country);draw()}
+function removeFrom(country){S.from=S.from.filter(x=>x!==country);draw()}
+function corridorCoverage(){return S.from.filter(c=>!RULE_PACKED.has(ruleKey(c)))}
+function cond(x){return x=="own"?S.dec.d1=="own":x=="lp"?S.dec.d1=="partner":x=="scrno"?S.dec.d2!="defined":x=="imto"?S.model=="IMTO":x=="agg"?S.model=="AGG":x=="hold"?S.hold=="Yes":x=="cash"?S.out.includes("Cash pickup"):x=="mw"?S.out.includes("Mobile wallet"):x=="card"?S.pay.includes("Card"):x=="bank"?S.pay.includes("Bank transfer"):true}
+function vis(it){return(!it.c||it.c.some(c=>S.from.some(from=>ruleKey(from)==c)))&&(!it.x||cond(it.x))}
+function tg(k,v){const a=S[k];const i=a.indexOf(v);if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(v);draw()}
+function one(k,v){S[k]=v;draw()}
+function op(k){S.open[k]=!S.open[k];draw()}
+const YN=[["yes","Yes, at launch"],["open","Not decided"],["drop","Drop for launch"]];
+function DEC(){const d=S.dec,AG=S.model=="AGG";return [
+{k:"d1",q:"Own licences or a licensed partner's in each sending country?",w:"Licences take months. This sets your launch date.",o:[["own","Own licences"],["partner","Licensed partner"],["open","Not decided"]],cur:d.d1},
+{k:"d5",q:AG?"Which aggregator, and which banks sit behind it?":"Which CBN licence route and which banks will you sign with?",w:AG?"Using an aggregator doesn’t hand off responsibility. You still answer for customer checks, disclosures and your data.":"Holding the licence puts the Nigerian obligations on you directly.",o:[["chosen","Chosen"],["open","Not decided"]],cur:d.d5},
+{k:"d2",q:"Which sanctions lists will you screen, and what happens on a possible match?",w:"Engineers need this rule before building the payment flow.",o:[["defined","Defined"],["open","Not yet"]],cur:d.d2},
+{k:"d3",q:"Do you need customer balances at launch?",w:"Holding balances adds an e-money licence. Many apps start without it.",o:YN,cur:d.d3||"yes",vis:S.hold=="Yes"||d.d3=="drop"},
+{k:"d4",q:"Do you need cash pickup at launch?",w:"It is the highest-risk payout method and adds controls.",o:YN,cur:d.d4||"yes",vis:S.out.includes("Cash pickup")||d.d4=="drop"}].filter(x=>x.vis!==false)}
+const isOpen=x=>!x.cur||x.cur=="open";
+function dc(k,v){S.dec[k]=v;if(k=="d3")S.hold=v=="drop"?"No":"Yes";if(k=="d4"){const a=S.out;if(v=="drop"){const i=a.indexOf("Cash pickup");if(i>=0&&a.length>1)a.splice(i,1)}else if(!a.includes("Cash pickup"))a.push("Cash pickup")}draw()}
+function decide(){const L=DEC(),n=L.filter(isOpen).length;return `<h2>Decide now</h2><p class="mu">Settle these with your team. Your answers change the gates below. ${n?n+" still open.":"All decided."}</p>`+L.map(x=>`<div class="card dn"><p class="do">${x.q}</p><p class="mu">${x.w}</p><div class="chips" style="margin-bottom:0">${x.o.map(([v,l])=>`<button class="chip ${x.cur==v?"on":""}" onclick="dc('${x.k}','${v}')">${l}</button>`).join("")}</div></div>`).join("")}
+function decText(){return "Decisions\n"+DEC().map(x=>`- ${x.q} ${(x.o.find(o=>o[0]==x.cur)||[0,"Not decided"])[1]}`).join("\n")}
+function copyTextToClipboard(t){
+ const copied=()=>{S.copied="Copied";draw()};
+ const fallback=()=>{
+  try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);const ok=document.execCommand("copy");document.body.removeChild(ta);if(ok){copied();return}}catch(e){}
+  S.copied=t;draw();
+ };
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(copied,fallback)}else{fallback()}
+}
+function copyStatus(){return !S.copied?"":S.copied==="Copied"?'<p class="mu">Copied to clipboard.</p>':`<p class="mu">Automatic copying was blocked. Select and copy the text below.</p><textarea readonly aria-label="Requirements to copy">${E(S.copied)}</textarea>`}
+function copyAll(){const groups=[["Customer onboarding",["kyc","prv"]],["Recipient and sanctions checks",["scr"]],["Quote and disclosures",["dis"]],["Payment",["pay"]],["Nigeria payout",["out"]]];const t="Product description\n"+(S.description||"Not provided")+"\nSending corridors\n"+S.from.map(c=>CN[c]||c).join(", ")+" → Nigeria\n\n"+groups.map(([n,ids])=>n+"\n"+ids.flatMap(id=>G[id].it.filter(vis).filter(isLegalProductFinding).map(i=>"- "+i.d+"\n  Legal reference: "+i.b)).join("\n")).join("\n\n");copyTextToClipboard(t)}
+function ch(k,v,lab){return `<button class="chip ${S[k].includes(v)?"on":""}" onclick="tg('${k}','${v}')">${lab||v}</button>`}
+const PR=[["xb","Cross-border payments","Send money across borders, such as from the UK, US or Canada to Nigeria",1],["lend","Digital lending","Loans, buy now pay later, credit scoring",1],["wal","Wallets and e-money","Stored balances and mobile money",0],["bank","Digital banking","Neobanks, accounts and card issuing",0],["inv","Investments and trading","Stocks, funds, savings and pensions",0],["cry","Crypto and digital assets","Exchanges, custody and tokens",0],["ins","Insurtech","Selling or underwriting insurance online",0],["oba","Open banking and APIs","Data sharing and payment initiation",0]];
+function chooseProduct(value){if(value==="xb"||value==="lend"){S.prod=value;draw()}}
+function pick(){return `<p class="mu">${E(S.org)} · Nigeria</p><h1>Start your assessment</h1><p class="tag ar">Prototype · Nigeria-first · Rules-based demo</p><p class="mu">Identify legally mandated requirements that must be considered in product design and development.</p><div class="card" style="margin-top:16px"><label for="productType" class="q" style="display:block;margin-top:0">Select a product category</label><select id="productType" aria-label="Select a product category" onchange="chooseProduct(this.value)" style="width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit"><option value="">Choose a product…</option>${PR.filter(x=>x[3]).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>${FT}`}
+const FT=`<p class="foot">Prototype decision support. This demo uses predefined illustrative rules, not live regulatory data or AI. Source provisions and current legal status have not yet been independently verified. It does not provide legal advice, certify compliance or perform live sanctions screening.</p>`;
+function describeBlock(){return `<div class="card"><p class="q" style="margin-top:0">Describe the product in your own words</p><p class="mu">Start with what the product does, who uses it, where it operates and how money or data moves. You do not need to know the regulations.</p><textarea id="productDescription" placeholder="Example: We are building a digital lending app for individuals in Nigeria. Customers apply for short-term loans, receive automated credit decisions and repay by bank transfer." oninput="S.description=this.value">${E(S.description||"")}</textarea><p class="mu">Your description helps tailor the assessment to the product you are building. This demo uses predefined rules; a production version would use verified regulatory sources and AI-assisted analysis.</p></div>`}
+function discover(){const t=(S.description||"").toLowerCase(), hits=[];const rules=[[/loan|lend|credit|borrow|bnpl/,'Lending activity, borrower onboarding, credit assessment, loan disclosures and repayment'],[/cross.border|remit|send money|international transfer|payout|recipient/,'Payment activity, sending and receiving jurisdictions, payment partners, FX, payout and transfer monitoring'],[/automated|algorithm|scoring|model|decision/,'Automated decision-making, explainability, data inputs and human review'],[/identity|kyc|verify|bvn|nin/,'Identity verification and customer due diligence'],[/sanction|country|corridor|bank partner|payment partner/,'Sanctions exposure, country risk, counterparties and partner responsibilities'],[/personal data|customer data|collect|share|store|process|cloud/,'Personal data collection, use, storage, sharing, transfers and retention'],[/wallet|balance|stored value|hold funds/,'Whether stored value, safeguarding or e-money rules may be relevant'],[/card|debit|bank transfer|open banking/,'Payment initiation, card processing, mandates and payment security']];for(const [re,label] of rules)if(re.test(t))hits.push(label);S.discoveryHits=hits;S.discoveryDone=true;draw()}
+function mappedReq(i){return i.d;}
+function discoveryPanel(){if(!S.discoveryDone)return '';const hits=S.discoveryHits||[];return `<div class="card head"><p>Initial product analysis</p></div><p class="mu">These are the product areas identified from your description. Your product details are used to tailor the requirements below.</p>${hits.length?hits.map(x=>`<div class="must"><b>${E(x)}</b></div>`).join(''):'<p class="mu">Add a little more detail about the product so the assessment can be tailored more accurately.</p>'}<p class="mu">Complete the product details below, then build your assessment.</p>`}
+function sourceTrace(i){return '';}
+
+function onboard(){return `<div class="signup-wrap"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6z"/><path d="M8.6 12.1l2.4 2.4 4.4-4.9"/></svg></span><span>Fin<span style="color:var(--ac)">Reg</span></span></div><p class="brand-tag">From regulatory complexity to clear product requirements.</p><div class="signup-card"><p class="tag ar">FINTECH PRODUCT WORKSPACE</p><h1 class="signup-title">Create your account</h1><p class="signup-sub">Set up your workspace to identify regulatory requirements before product development moves too far.</p><form id="signupForm" onsubmit="event.preventDefault();go1()" novalidate><div class="field"><label for="fullName">Full name</label><input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name" value="${E(S.fullName)}" oninput="S.fullName=this.value" required></div><div class="field"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" placeholder="you@company.com" value="${E(S.email)}" oninput="S.email=this.value" required></div><div class="field"><label for="nm">Company name</label><input id="nm" type="text" autocomplete="organization" placeholder="Enter your company name" value="${E(S.nm)}" oninput="S.nm=this.value" required></div><div class="field"><label for="country">Country of operation</label><input id="country" type="text" value="Nigeria" disabled aria-label="Country of operation: Nigeria"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="Create a password (at least 8 characters)" oninput="S.password=this.value" required minlength="8"></div><div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" oninput="S.confirmPassword=this.value" required></div><p class="signup-error" role="alert">${E(S.signupError)}</p><button class="go" type="button" onclick="go1()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go1()}" style="position:relative;z-index:2;pointer-events:auto">Create account</button></form><p class="signup-note">By continuing, you confirm you’re authorised to create a workspace for your organisation.</p></div><p class="signup-foot">Prototype demo · Account details are used to personalise this session only. No account or password is stored.</p>${FT}</div>`}
+function go1(){const name=S.fullName.trim(),email=S.email.trim(),company=S.nm.trim();if(!name||!email||!company){S.signupError="Complete all required fields to continue.";draw();return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){S.signupError="Enter a valid work email address.";draw();return}if((S.password||"").length<8){S.signupError="Your password must contain at least 8 characters.";draw();return}if(S.password!==S.confirmPassword){S.signupError="Your passwords do not match.";draw();return}S.signupError="";S.org=company;S.password="";S.confirmPassword="";draw()}
+const LQ=[["who","Who will you lend to?",["Individuals","Small businesses"],1],["type","What kind of loans?",["Short-term cash loans","Salary advance","Buy now pay later"],1],["asm","How will you assess borrowers?",["Bank statements","Credit bureau check","Own scoring model","Phone or alternative data"],1],["fund","Where does the lending money come from?",["Own funds","Partner capital"],0],["rep","How will you collect repayments?",["Card or debit mandate","Bank transfer"],1],["share","Who will you share borrower data with?",["Credit bureaus","Collection agents"],1]];
+function lt(k,v){const a=S.l[k],i=a.indexOf(v);if(i>=0){if(a.length>(k=="share"?0:1))a.splice(i,1)}else a.push(v);draw()}
+function lo(k,v){S.l[k]=v;draw()}
+function lq(){return LQ.map(([k,q,o,m])=>`<p class="q">${q}</p><div class="chips">${o.map(v=>`<button class="chip ${(m?S.l[k].includes(v):S.l[k]==v)?"on":""}" onclick="${m?"lt":"lo"}('${k}','${v}')">${v}</button>`).join("")}</div>`).join("")}
+function lcond(x){const L=S.l,D=S.ld;return {biz:L.who.includes("Small businesses"),bnpl:L.type.includes("Buy now pay later"),auto:L.asm.includes("Own scoring model"),alt:L.asm.includes("Phone or alternative data"),stmt:L.asm.includes("Bank statements"),bur:L.share.includes("Credit bureaus"),coll:L.share.includes("Collection agents"),partner:L.fund=="Partner capital",mand:L.rep.includes("Card or debit mandate"),own:D.d1=="own",lp:D.d1=="partner",aml0:D.d5!="defined",an0:L.asm.includes("Own scoring model")&&D.d2!="defined"}[x]}
+const GL={
+l_lic:{t:"Licensing and registration gate",s:"Be authorised to lend before you lend",it:[
+I("Register with the FCCPC as a digital lender before you offer loans to the public, and keep the registration current.","Unregistered digital lenders can be shut down and fined.",1,"Lending","FCCPC digital lending regulations"),
+I("Confirm which other licence applies: a CBN licence if you are a bank or microfinance bank, or a state money lender's licence, depending on how you lend.","The licence you need depends on your model and your state.",1,"Lending","CBN licensing; state money lenders' laws"),
+I("Don't take deposits or hold customer balances unless you hold the licence for it.","Lending apps often drift into holding money.",0,"Lending","Banking and e-money licensing rules"),
+I("Register with the Nigeria Data Protection Commission if you handle large volumes of personal data.","Lenders usually count as controllers of major importance.",1,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Agree in writing who is the lender of record and who answers to the borrower when partner capital funds your loans.","Borrowers and regulators need to know who is lending.",1,"Lending","Contract; funding rules",null,"partner"),
+I("Start licence and registration applications now. They take months and set your launch date.","Late applications are the most common launch delay.",1,"Lending","Licensing rules",null,"own"),
+I("Confirm in writing that your partner's licence covers your product, your borrowers and your marketing.","A partner's licence may not cover everything you plan to do.",1,"Lending","Contract and licensing rules",null,"lp"),
+I("Check which rules apply to business borrowers, which differ from consumer lending.","Business borrowers have different protections.",1,"Lending","Lending rules",null,"biz"),
+I("Check whether buy now pay later counts as consumer credit for you, and who your merchant partners are.","BNPL often falls under lending rules.",1,"Lending","FCCPC and CBN rules",null,"bnpl")]},
+l_kyc:{t:"Know-your-borrower gate",s:"Verify who is borrowing before you assess them",it:[
+I("Define risk-based identity verification for borrowers, including the identifiers and verification steps required for your entity, product and applicable rules.","Fake identities are the biggest source of loan fraud.",0,"KYC","Nigerian KYC and AML rules"),
+I("Match the name on the BVN or NIN to the name on the account that will receive the money.","Stops loans going to someone else.",2,"KYC","Good practice"),
+I("Start with small limits and raise them as verification improves and repayment history builds.","Limits cap your loss if one check fails.",2,"Lending","Good practice"),
+I("Use a risk-based process to identify whether a borrower or beneficial owner is a politically exposed person (PEP). For a foreign PEP, support senior-management approval, source-of-wealth and source-of-funds checks, and enhanced ongoing monitoring. Apply these additional measures to a domestic PEP or a person with a prominent function in an international organisation where the relationship is higher risk.","The application and customer-risk workflow needs a PEP identification result and a route for the additional due diligence required by the customer's PEP category and risk level.",0,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022, section 4(7)-(9); FATF Recommendation 12"),
+I("Verify the business: CAC registration, directors and the people who own or control it.","Shell companies are a common fraud route.",1,"KYC","Nigerian KYC and AML rules",null,"biz"),
+I("Keep identity records for the required period after the loan ends, commonly five years.","Regulators ask for these on inspection.",0,"AML/CFT","AML record-keeping rules")]},
+l_prv:{t:"Privacy and consent gate",s:"Decide what you collect, why, and who sees it",it:[
+I("Show a privacy notice before collecting data: what you collect, why, who gets it and how long you keep it.","Notice comes first, not after sign-up.",0,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Identify and document an appropriate lawful basis for each processing purpose under the Nigeria Data Protection Act. Depending on the purpose, this may include contractual necessity, legal obligation, legitimate interests or consent. Explain the relevant basis to borrowers in the privacy information.","Wrong lawful basis means redoing flows.",0,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Collect only what you need to decide and service the loan. Never take the borrower's contacts, photos or messages.","Lender conduct rules restrict this, and it is a top enforcement area.",1,"Data privacy","FCCPC rules; data minimisation"),
+I("Ask for each phone or device permission separately, explain the use, and don't make the loan depend on data you don't need.","Bundled permissions are a common cause of complaints.",1,"Data privacy","FCCPC rules; Nigeria Data Protection Act 2023",null,"alt"),
+I("Let borrowers see, correct and delete their data, and report breaches to the Commission within 72 hours.","Rights and breach handling cannot be added later.",0,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Set a retention period per data type and delete at the end, except where law requires you to keep it.","Deletion and AML retention pull in opposite directions.",1,"Data privacy","Privacy and AML record-keeping rules"),
+I("Sign written agreements with everyone who handles borrower data: ID providers, bureaus, cloud hosts and collection agents.","You answer for what your processors do.",1,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Put transfer safeguards in place if any provider stores or processes data outside Nigeria.","Cloud hosting abroad is a data transfer.",1,"Data privacy","Nigeria Data Protection Act 2023"),
+I("Encrypt borrower data at rest and in transit, limit staff access and log who sees what.","Lenders hold identity and financial data together.",1,"Security","Nigeria Data Protection Act 2023; security standards")]},
+l_scr:{t:"AML and screening gate",s:"Check the borrower before any credit decision",it:[
+I("For a lender that is a financial institution or designated non-financial business/profession within the scope of the Money Laundering (Prevention and Prohibition) Act, run customer due diligence at onboarding and when the statutory triggers arise. The product should support identity verification, risk assessment, PEP identification and enhanced due diligence for higher-risk relationships before the relationship is approved or continued.","Build customer-due-diligence status, risk level, PEP result and enhanced-due-diligence workflow states into the borrower journey; do not treat an unresolved check as a completed check.",0,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022, section 4(1)-(4) and 4(7)-(9); FATF Recommendations 10 and 12"),
+I("Screen again just before the money is paid out.","Lists can change between approval and payout.",1,"Sanctions","Sanctions compliance practice"),
+I("Provide a hold-and-resolution state for potential PEP matches so the match can be assessed and the required due diligence completed before the business relationship is established or continued.","Do not allow a possible PEP match to be silently treated as cleared; the workflow needs a recorded disposition and, where required, enhanced due diligence.",0,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022, section 4(7)-(9)"),
+I("Check the borrower against your own records for earlier defaults or fraud flags.","Repeat fraud is common.",2,"Lending","Good practice"),
+]},
+l_crd:{t:"Credit assessment gate",s:"Decide fairly and be able to explain it",it:[
+I("Integrate with a licensed credit bureau where applicable to the lending model and use relevant bureau information in the credit assessment.","The credit journey should support bureau checks where they apply.",1,"Lending","Credit Reporting Act 2017"),
+I("Document the rules or model you use to approve or decline, and test them for unfair results.","You must be able to explain any decision.",1,"Lending","Consumer protection rules"),
+I("Check the borrower can afford the repayment, and set limits that stop over-lending.","Unaffordable loans drive complaints and defaults.",1,"Lending","Consumer protection rules"),
+I("Tell borrowers when a decision is made by automated means, give them an explanation of a decline, and offer human review.","Automated decisions carry specific rights.",0,"Data privacy","Nigeria Data Protection Act 2023, automated decision rules",null,"auto"),
+I("Log the model version, key decision inputs and outcome for each automated credit decision so it can be explained and reviewed.","The product needs a traceable record of how an automated decision was reached.",1,"Lending","Nigeria Data Protection Act 2023",null,"an0"),
+I("Get explicit permission before reading bank statements, and use the data only for the loan decision.","Statements are sensitive and permission must be clear.",1,"Data privacy","Nigeria Data Protection Act 2023",null,"stmt"),
+I("Don't use contacts, photos or social media to judge creditworthiness.","It is a privacy and conduct risk, and often a regulator target.",1,"Data privacy","FCCPC rules; data minimisation",null,"alt"),
+I("Show declined borrowers the main reason for the decision and explain any available next step or review route.","The decline screen should give customers a clear explanation and next step.",2,"Consumer protection","Good practice")]},
+l_dis:{t:"Offer and disclosure gate",s:"Show the full cost before the borrower accepts",it:[
+I("Show the amount, interest rate, every fee, total to repay, due dates and penalties before the borrower accepts.","Hidden costs are the top consumer-protection complaint.",0,"Consumer protection","FCCPC digital lending regulations; CBN consumer protection rules"),
+I("Show the total cost as one simple amount in plain language, not only as a rate.","Borrowers compare amounts, not rates.",0,"Consumer protection","FCCPC digital lending regulations"),
+I("Record acceptance with a timestamp, the version of the terms and the device.","You need proof of what the borrower agreed to.",1,"Consumer protection","Contract and consumer protection rules"),
+I("Don't add fees after acceptance.","Surprise fees are a regulator target.",1,"Consumer protection","FCCPC digital lending regulations"),
+I("Give the borrower a copy of the agreement and terms straight away.","Borrowers must be able to refer back.",1,"Consumer protection","Consumer protection rules"),
+I("Tell borrowers and merchants who is responsible if goods are late or faulty.","BNPL disputes sit between lender and merchant.",1,"Consumer protection","Consumer protection rules",null,"bnpl")]},
+l_out:{t:"Disbursement gate",s:"Pay out safely and set up repayment",it:[
+I("Pay the loan only into an account in the borrower's own verified name.","Third-party payouts are a fraud and laundering red flag.",1,"AML/CFT","AML rules; good practice"),
+I("Block payout until approval and screening are complete.","Money must never leave ahead of the checks.",0,"AML/CFT","AML compliance practice"),
+I("Set up repayment mandates only with the borrower's clear consent, showing amounts and dates, and follow CBN direct debit rules.","Unconsented debits cause disputes and chargebacks.",1,"Payments","CBN direct debit rules",null,"mand"),
+I("Record every payout: who approved it, when and why.","Needed for audits and disputes.",1,"Lending","Record-keeping rules")]},
+l_rep:{t:"Repayment and collections gate",s:"Collect fairly and report correctly",it:[
+I("Remind borrowers before due dates and offer a way to restructure or pause when they struggle.","Early help reduces defaults and complaints.",2,"Consumer protection","Good practice"),
+I("Restrict collection communication to permitted borrower channels and prevent the product from exposing or using contacts, employer details or public-facing social data.","Collection tools should not enable contact-list scraping, public shaming or unauthorised third-party contact.",1,"Consumer protection","FCCPC rules; consumer protection"),
+I("Contract collection agents for fair conduct, train them, and stay responsible for what they do for you.","You answer for your agents.",1,"Consumer protection","FCCPC rules; contract",null,"coll"),
+I("Limit any collection-agent access in the product to the minimum borrower information needed for the assigned collection activity.","Role-based access should prevent agents from seeing unrelated borrower data.",1,"Data privacy","Nigeria Data Protection Act 2023",null,"coll"),
+I("Report loan performance to licensed credit bureaus as required, tell borrowers first and give them a way to dispute errors.","Wrong credit records harm borrowers and create claims.",1,"Lending","Credit Reporting Act 2017",null,"bur"),
+I("Set clear retry rules for failed debits, disclose any fee upfront, and never debit repeatedly in a way that overdraws the account.","Failed debits are a common complaint.",1,"Payments","CBN direct debit rules; consumer protection",null,"mand")]},
+l_mon:{t:"Monitoring, complaints and records gate",s:"Watch for fraud and keep your house in order",it:[
+I("Monitor for fraud and laundering: repeated applications, many borrowers on one device or account, or early full repayment from third parties.","Monitoring is the control regulators check hardest.",0,"AML/CFT","AML rules"),
+I("Be ready to report suspicious transactions to the Nigerian Financial Intelligence Unit.","Reporting is a legal duty where AML law covers you.",1,"AML/CFT","Money Laundering (Prevention and Prohibition) Act 2022"),
+I("Appoint an AML compliance officer, keep a written risk assessment and policies, and train staff.","Regulators ask for this first.",1,"AML/CFT","AML rules"),
+I("Offer a complaints process with clear timelines, and tell borrowers where to escalate.","Complaint handling is a licence and registration condition.",1,"Consumer protection","FCCPC rules; CBN consumer protection rules"),
+I("Keep loan, identity and screening records for the period required by the rules that apply to your entity and activity; confirm the start date and retention period with Legal.","Needed for investigations and audits.",0,"AML/CFT","AML record-keeping rules"),
+I("Review your approval rules or model regularly and keep a log of changes.","Models drift and need an audit trail.",2,"Lending","Good practice")]}};
+const STL=[["Before you launch",["l_lic"]],["Customer signs up",["l_kyc","l_prv"]],["Customer applies",["l_scr","l_crd"]],["Customer gets an offer",["l_dis"]],["Customer accepts and gets the money",["l_out"]],["Customer repays",["l_rep"]],["After launch",["l_mon"]]];
+function LDEC(){const L=S.l,D=S.ld;return [
+{k:"d1",q:"Are you the lender, or is a licensed partner?",w:"Your licence route sets your launch date and who answers to regulators.",o:[["own","Own licence"],["partner","Licensed partner"],["open","Not decided"]],cur:D.d1},
+{k:"d5",q:"What happens when screening finds a possible match before approval?",w:"Engineers need this rule before building the loan flow.",o:[["defined","Defined"],["open","Not yet"]],cur:D.d5},
+{k:"d2",q:"Which data will your scoring use, and who explains a decline?",w:"Automated decisions carry explanation and fairness duties.",o:[["defined","Defined"],["open","Not yet"]],cur:D.d2,vis:L.asm.includes("Own scoring model")},
+{k:"d4",q:"Will you use collection agents at launch?",w:"Agents act for you, and you answer for their conduct.",o:YN,cur:D.d4||"yes",vis:L.share.includes("Collection agents")||D.d4=="drop"},
+{k:"d6",q:"Do you need phone or alternative data in scoring at launch?",w:"It is the riskiest data to collect and often triggers rework.",o:YN,cur:D.d6||"yes",vis:L.asm.includes("Phone or alternative data")||D.d6=="drop"}].filter(x=>x.vis!==false)}
+function ldc(k,v){S.ld[k]=v;const m={d4:["share","Collection agents",0],d6:["asm","Phone or alternative data",1]}[k];if(m){const a=S.l[m[0]],i=a.indexOf(m[1]);if(v=="drop"){if(i>=0&&a.length>m[2])a.splice(i,1)}else if(i<0)a.push(m[1])}draw()}
+function lcopy(){const groups=[["Customer onboarding",["l_kyc","l_prv"]],["Application and credit decision",["l_scr","l_crd"]],["Loan offer and acceptance",["l_dis"]],["Disbursement",["l_out"]],["Repayment",["l_rep"]]];const excluded=/keep .*records|record every payout|report suspicious transactions|appoint .*officer|written risk assessment|train staff|complaints process|sign written agreements|contract collection agents|confirm the start date|before building scoring, write down|screen again just before|legal confirms the exact current lists|register with the nigeria data protection commission|report breaches to the commission/i;const t="Product description\n"+(S.description||"Not provided")+"\n\n"+groups.map(([n,ids])=>n+"\n"+ids.flatMap(id=>GL[id].it.filter(i=>!i.x||lcond(i.x)).filter(isLegalProductFinding).map(i=>"- "+i.d+"\n  Legal reference: "+i.b)).join("\n")).join("\n\n");copyTextToClipboard(t)}
+function lendDraw(){
+ let h=`<p class="mu">${E(S.org)} · Nigeria</p><h1>Digital lending</h1><p class="mu">Describe the lending product and select the details that shape its customer journey.</p><p class="mu"><button class="alt" onclick="S.prod=null;S.lshow=false;S.assessmentPage=false;S.discoveryDone=false;draw()">← All products</button></p>${describeBlock()}<button class="alt" onclick="discover()">Analyse my description</button>${discoveryPanel()}${lq()}`;
+ h+=`<button class="go" onclick="S.assessmentPage=true;draw()">Build my assessment</button>`;
+ h+=FT;$("#app").innerHTML=h;
+}
+function legalBasisIsSpecific(i){
+ const ref=String(i.b||"").trim();
+ if(!ref) return false;
+ if(/good practice|best practice|compliance practice|sanctions compliance practice|consumer protection practice|contract|partner requirements|risk-based approach|AML rules|AML law in all sending countries|licensing rules|record-keeping rules|privacy and AML record-keeping rules|security standards/i.test(ref)) return false;
+ return /(Act|Regulation|Regulations|Directive|PSR|PSD2|GDPR|PIPEDA|PCMLTFA|Bank Secrecy Act|Money Laundering|Credit Reporting Act|FCCPC digital lending|CBN direct debit|CBN consumer protection|CBN foreign exchange|CBN international money transfer|sanctions law|state money lender)/i.test(ref);
+}
+function hasProductImplication(i){
+ return i.k!==2 && !/file .*report|report suspicious transactions|appoint .*officer|written risk assessment|train staff|complaints process|sign .*agreement|contract .*agent|settlement timing|confirm with .*legal|start licence applications|keep .*records|record every payout|monitor transfers for unusual|monitor for fraud|review .*model regularly/i.test(i.d);
+}
+function isLegalProductFinding(i){return legalBasisIsSpecific(i) && hasProductImplication(i);}
+function applicabilityText(i){
+ const parts=[];
+ if(i.c&&i.c.length) parts.push("Sending jurisdiction: "+i.c.map(c=>CN[c]||c).join(", ")+".");
+ if(i.x){
+  const conditions={own:"The operator holds its own relevant licence.",lp:"The product operates through a licensed partner.",scrno:"The sanctions lists and possible-match handling have not yet been defined.",imto:"The Nigerian payout model uses the IMTO route.",agg:"The Nigerian payout model uses an aggregator.",hold:"Customers can hold a balance in the product.",cash:"Cash pickup is offered.",mw:"Mobile-wallet payout is offered.",card:"Customers pay by card.",bank:"Customers pay by bank transfer.",partner:"The lending model uses partner capital.",biz:"The product lends to small businesses.",bnpl:"The product offers buy-now-pay-later credit.",auto:"The product uses automated credit scoring.",alt:"The product uses phone or alternative data.",stmt:"The product uses bank-statement data.",bur:"Borrower information is shared with credit bureaus.",coll:"Collection agents are used."};
+  if(conditions[i.x]) parts.push(conditions[i.x]);
+ }
+ if(!parts.length) parts.push("Applies only if the product activity, regulated entity and jurisdiction fall within the cited provision.");
+ return parts.join(" ");
+}
+function buildRequirement(i){
+ return `<div class="must"><p class="mu">${E(i.d)}</p><details><summary>Legal reference</summary><p class="mu">${E(i.b)}</p></details></div>`;
+}
+function corridorSanctionsLists(){
+ const lists=["UN Security Council designations (as implemented in the relevant jurisdiction)","Nigeria's applicable sanctions designations"];
+ const keys=[...new Set(S.from.map(ruleKey))];
+ if(keys.includes("UK"))lists.push("UK Sanctions List (OFSI)");
+ if(keys.includes("US"))lists.push("US OFAC sanctions lists");
+ if(keys.includes("CA"))lists.push("Canadian sanctions lists");
+ if(keys.includes("EU"))lists.push("EU consolidated financial sanctions list");
+ return lists;
+}
+function crossBorderAssessment(){
+ const groups=[["Customer onboarding",["kyc","prv"]],["Recipient and sanctions checks",["scr"]],["Quote and disclosures",["dis"]],["Payment",["pay"]],["Nigeria payout",["out"]]];
+ const excluded=[/keep .*records/i,/record .*records/i,/file .*report/i,/report suspicious/i,/appoint .*officer/i,/written risk assessment/i,/train staff/i,/complaints process/i,/check nigeria's current fatf status/i,/screen recipients against nigerian requirements too/i,/before building the payment flow, write down/i,/confirm with your partner and legal/i,/confirm the authorised nigerian payout route/i,/agree in the contract/i,/sign payout agreements/i,/settlement timing/i,/settlement and foreign exchange arrangements/i,/register with fincen/i,/register with fintrac/i,/hold authorisation as a payment institution/i,/confirm whether your entity and activity require/i,/use an aggregator that is itself licensed/i];
+ let html=`<p class="mu">${E(S.org)} · Nigeria</p><button class="alt" onclick="S.assessmentPage=false;draw()">← Back to product details</button><h1>Your cross-border payments assessment</h1><p class="mu">The requirements below are the legal obligations identified for your product and selected operating model.</p><div class="card"><b>Sending corridors</b><p class="mu">${S.from.map(c=>E(CN[c]||c)).join(" · ")||"No sending countries selected"} → Nigeria</p><p class="mu">${S.pay.map(E).join(", ")} · Payout: ${S.out.map(E).join(", ")}</p></div>`;
+ if(corridorCoverage().length) html+=`<div class="card dn"><b>Coverage limitation</b><p class="mu">Country-specific requirements are not configured in this prototype for ${corridorCoverage().map(c=>E(CN[c]||c)).join(", ")}. Those corridors are listed here but are not fully assessed.</p></div>`;
+ for(const [title,ids] of groups){let items=ids.flatMap(id=>G[id].it.filter(vis).filter(isLegalProductFinding));
+  if(title==="Recipient and sanctions checks") items=items.filter(i=>!(/check nigeria's current fatf|screen recipients against nigerian requirements|before building the payment flow/i.test(i.d)));
+  if(!items.length)continue;
+  html+=`<section><h2>${title}</h2><div class="card">${items.map(buildRequirement).join("")}</div></section>`;
+ }
+ html+=`<div class="row"><button class="alt" onclick="copyAll()">Copy requirements for my PRD</button></div>`+copyStatus()+FT;
+ return html;
+}
+function lendingAssessment(){
+ const groups=[["Customer onboarding",["l_kyc","l_prv"]],["Application and credit decision",["l_scr","l_crd"]],["Loan offer and acceptance",["l_dis"]],["Disbursement",["l_out"]],["Repayment",["l_rep"]]];
+ const excluded=[/keep .*records/i,/record every payout/i,/report suspicious transactions/i,/appoint .*officer/i,/written risk assessment/i,/train staff/i,/complaints process/i,/sign written agreements/i,/contract collection agents/i,/collectors.*train/i,/confirm the start date/i,/before building scoring, write down/i,/screen again just before/i,/legal confirms the exact current lists/i,/register with the nigeria data protection commission/i,/report breaches to the commission/i];
+ let html=`<p class="mu">${E(S.org)} · Nigeria</p><button class="alt" onclick="S.assessmentPage=false;draw()">← Back to product details</button><h1>Your digital lending assessment</h1><p class="mu">The requirements below are the legal obligations identified for your product and selected operating model.</p><div class="card"><b>Product scope</b><p class="mu">${E(S.l.who.join(", "))} · ${E(S.l.type.join(", "))}</p><p class="mu">Assessment inputs: ${E(S.l.asm.join(", "))}</p></div>`;
+ for(const [title,ids] of groups){let items=ids.flatMap(id=>GL[id].it.filter(i=>!i.x||lcond(i.x)).filter(isLegalProductFinding));
+  if(title==="Application and credit decision") items=items.map(i=>{if(i.a==="Sanctions"&&/legal confirms/i.test(i.d))return {...i,d:"Include sanctions and PEP screening in the application flow, using the relevant lists for the product's operating jurisdiction."};return i;});
+  if(title==="Customer onboarding") items=items.map(i=>{if(/tell recipients how their data is used/i.test(i.d))return {...i,d:"Provide a privacy notice explaining how borrower and recipient data is collected, used and shared."};if(/support applicable data-subject rights/i.test(i.d))return {...i,d:"Provide in-product routes for borrowers to request access to or correction of their personal data."};return i;});
+  if(!items.length)continue;
+  html+=`<section><h2>${title}</h2><div class="card">${items.map(buildRequirement).join("")}</div></section>`;
+ }
+ html+=`<div class="row"><button class="alt" onclick="lcopy()">Copy requirements for my PRD</button></div>`+copyStatus()+FT;
+ return html;
+}
+function draw(){
+ if(!S.org){$("#app").innerHTML=onboard();return}
+ if(!S.prod){$("#app").innerHTML=pick();return}
+ if(S.assessmentPage){$("#app").innerHTML=S.prod==="lend"?lendingAssessment():crossBorderAssessment();return}
+ if(S.prod==="lend"){lendDraw();return}
+ let h=`<p class="mu">${E(S.org)} · Nigeria</p><h1>Cross-border payments</h1><p class="mu">Describe the product and select the corridors and payment journey you plan to support.</p>
+ <p class="mu"><button class="alt" onclick="S.prod=null;S.show=false;S.assessmentPage=false;S.discoveryDone=false;draw()">← All products</button></p>
+ ${describeBlock()}<button class="alt" onclick="discover()">Analyse my description</button>${discoveryPanel()}
+ <div class="card" style="margin-top:14px"><p class="q" style="margin-top:0">Sending corridors</p><p class="mu">Nigeria is the receiving market. Add every country from which customers will send money. Each country represents a separate corridor into Nigeria.</p><div class="chips">${S.from.map(c=>`<button class="chip on" type="button" onclick="removeFrom('${c}')">${E(CN[c]||c)} ×</button>`).join("")||'<span class="mu">No sending country selected yet.</span>'}</div><div class="row" style="align-items:center;margin-top:10px"><select id="addCorridorCountry" aria-label="Choose another sending country" style="flex:1;min-width:180px;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit"><option value="">Add a sending country…</option>${COUNTRY_OPTIONS.filter(([c])=>!S.from.includes(c)).map(([c,n])=>`<option value="${c}">${E(n)}</option>`).join("")}</select><button class="alt" type="button" onclick="addFrom(document.getElementById('addCorridorCountry').value)">Add corridor</button></div><p class="mu" style="margin-top:10px">You can add multiple corridors; there is no three-country limit.</p>${corridorCoverage().length?`<div class="card dn" style="margin:12px 0 0"><p class="do">Regulatory coverage not configured for: ${corridorCoverage().map(c=>E(CN[c]||c)).join(", ")}</p><p class="mu">These corridors are captured in the product scope, but this prototype does not yet generate country-specific findings for them.</p></div>`:""}</div>
+ <p class="q">How will senders pay?</p><div class="chips">${ch("pay","Card")}${ch("pay","Bank transfer")}</div>
+ <p class="q">How will recipients in Nigeria receive?</p><div class="chips">${ch("out","Bank account")}${ch("out","Mobile wallet")}${ch("out","Cash pickup")}</div>
+ <p class="q">How will you pay out in Nigeria?</p><div class="chips">${[["IMTO","I hold the licence (IMTO)"],["AGG","Through an aggregator"]].map(([v,l])=>`<button class="chip ${S.model==v?"on":""}" onclick="one('model','${v}')">${l}</button>`).join("")}</div>
+ <p class="q">Can customers keep a balance in the app?</p><div class="chips">${["No","Yes"].map(v=>`<button class="chip ${S.hold==v?"on":""}" onclick="one('hold','${v}')">${v}</button>`).join("")}</div>
+ <button class="go" onclick="S.assessmentPage=true;draw()">Build my assessment</button>${FT}`;
+ $("#app").innerHTML=h;
+}
+
+draw();
+const _draw=draw;
+draw=function(){_draw();const t=$("#top");if(t){t.hidden=!S.org;$("#orgname").textContent=S.org||"";}};
+(function(){const s=$("#splash");if(!s)return;let done=false;const hide=()=>{if(done)return;done=true;s.classList.add("out");setTimeout(()=>s.remove(),700)};s.addEventListener("click",hide);const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;setTimeout(hide,rm?900:2900)})();
+</script></body></html>
